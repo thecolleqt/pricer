@@ -155,10 +155,6 @@
         <input type="text" id="undercut" name="undercut" value="{{ undercut }}">
       </div>
     </div>
-    <div>
-      <label for="cost_basis">Your cost basis ($, optional — shows margin)</label>
-      <input type="text" id="cost_basis" name="cost_basis" placeholder="optional" value="{{ cost_basis }}">
-    </div>
     <button type="submit">Search & Recommend</button>
   </form>
 
@@ -177,10 +173,6 @@
         <div><span>Cheapest active comp (landed)</span>${{ "%.2f"|format(recommendation.cheapest_total) }}</div>
         <div><span>Median of top {{ recommendation.basket_size }} comps</span>${{ "%.2f"|format(recommendation.basket_median_total) }}</div>
         <div><span>Undercut applied</span>${{ "%.2f"|format(recommendation.undercut_amount) }}</div>
-        {% if recommendation.margin_at_recommended is not none %}
-        <div><span>Margin at recommended price</span>${{ "%.2f"|format(recommendation.margin_at_recommended) }}</div>
-        <div><span>Margin %</span>{% if recommendation.margin_pct_at_recommended is not none %}{{ recommendation.margin_pct_at_recommended }}%{% else %}—{% endif %}</div>
-        {% endif %}
       </div>
     </div>
   {% endif %}
@@ -203,14 +195,16 @@
           <td>{{ c.condition or "—" }}</td>
           <td class="num">${{ "%.2f"|format(c.item_price) }}</td>
           <td class="num">
-            {% if c.shipping_known %}${{ "%.2f"|format(c.shipping_cost) }}{% else %}<span class="shipping-flag">calc.?</span>{% endif %}
+            {% if c.shipping_known %}${{ "%.2f"|format(c.shipping_cost) }}
+            {% elif c.shipping_estimated %}${{ "%.2f"|format(c.shipping_cost) }} <span class="shipping-flag">(est.)</span>
+            {% else %}<span class="shipping-flag">calc.?</span>{% endif %}
           </td>
           <td class="num">${{ "%.2f"|format(c.total_price) }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
-    <p class="note">"calc.?" means eBay didn't return a fixed shipping cost for that listing (usually calculated shipping without enough location context, or local pickup) — check the listing directly before treating its landed price as final.</p>
+    <p class="note">"(est.)" means eBay never gave us a shipping cost for that listing, so we assumed $1.36 (eBay Standard Envelope) for items $20 and under, or $5.40 (USPS Ground Advantage) for items over $20 — check the listing directly before treating its landed price as final.</p>
   {% endif %}
 
   <p class="note">

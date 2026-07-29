@@ -68,8 +68,6 @@ so a `search_sold_listings()` function could sit right next to
   cheapest — if the #1 listing is wildly below the pack (likely
   damaged, misgraded, or a mispriced listing), it flags that so you
   don't anchor off a bad data point
-- If you enter a cost basis, it shows your margin in dollars and %
-  at the recommended price
 
 ## Files
 

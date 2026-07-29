@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: colleqt-pricer
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: EBAY_CLIENT_ID
+        sync: false
+      - key: EBAY_CLIENT_SECRET
+        sync: false
+      - key: EBAY_ENV
+        value: production
+      - key: DEFAULT_ZIP
+        value: "21040"

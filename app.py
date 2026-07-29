@@ -1,5 +1,6 @@
 import os
 from dataclasses import asdict
+from urllib.parse import quote_plus
 
 from dotenv import load_dotenv
 
@@ -11,6 +12,19 @@ from ebay_client import EbayApiError, EbayAuthError, search_active_listings
 from pricing import recommend_price
 
 app = Flask(__name__)
+
+
+def build_sold_search_url(query: str) -> str:
+    """
+    Link to eBay's own sold/completed listings search for `query`. This
+    isn't the Browse API (which can't return sold data) — it's just a
+    plain link to the same search a buyer would run manually, per the
+    README's "pull sold comps manually" workaround.
+    """
+    return (
+        f"https://www.ebay.com/sch/i.html?_nkw={quote_plus(query)}"
+        "&_sacat=0&_from=R40&rt=nc&LH_Sold=1&LH_Complete=1"
+    )
 
 
 @app.after_request
@@ -32,6 +46,7 @@ def index():
         "comps": None,
         "recommendation": None,
         "error": None,
+        "sold_search_url": None,
     }
 
     if request.method == "POST":
@@ -42,6 +57,7 @@ def index():
         context["query"] = query
         context["zip_code"] = zip_code or ""
         context["undercut"] = undercut_raw
+        context["sold_search_url"] = build_sold_search_url(query) if query else None
 
         try:
             undercut = float(undercut_raw) if undercut_raw else 0.50
@@ -100,6 +116,7 @@ def api_price():
             "query": query,
             "recommendation": asdict(recommendation),
             "comps": comps[:10],
+            "sold_search_url": build_sold_search_url(query),
         }
     )
 

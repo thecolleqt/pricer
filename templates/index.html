@@ -72,6 +72,18 @@
     cursor: pointer;
   }
   button:hover { background: #e0b160; }
+  .sold-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--amber-dim);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .sold-link:hover { background: var(--panel); text-decoration: none; }
   .error {
     background: #2a1712;
     border: 1px solid var(--danger);
@@ -157,6 +169,12 @@
     </div>
     <button type="submit">Search & Recommend</button>
   </form>
+
+  {% if sold_search_url %}
+    <a class="sold-link" href="{{ sold_search_url }}" target="_blank" rel="noopener">
+      Check recent sales on eBay →
+    </a>
+  {% endif %}
 
   {% if error %}
     <div class="error">{{ error }}</div>

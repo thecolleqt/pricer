@@ -53,7 +53,15 @@ def index():
         query = request.form.get("query", "").strip()
         zip_code = request.form.get("zip_code", "").strip() or None
         undercut_raw = request.form.get("undercut", "0.50").strip()
+    else:
+        # Lets an external site link straight to a result, e.g.
+        # /?q=2020+Prizm+Justin+Herbert+Silver, instead of only accepting
+        # its own form POST.
+        query = request.args.get("q", "").strip()
+        zip_code = request.args.get("zip", "").strip() or None
+        undercut_raw = request.args.get("undercut", "0.50").strip()
 
+    if request.method == "POST" or query:
         context["query"] = query
         context["zip_code"] = zip_code or ""
         context["undercut"] = undercut_raw

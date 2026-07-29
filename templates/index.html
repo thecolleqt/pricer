@@ -117,6 +117,19 @@
     transition: box-shadow 0.2s ease;
   }
   button:hover { box-shadow: 0 0 24px -4px rgba(242, 241, 237, 0.5); }
+  .clear-row { display: flex; gap: 10px; margin-top: 8px; }
+  .btn-clear {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: normal;
+  }
+  .btn-clear:hover { color: var(--warm-white); border-color: var(--border-strong); box-shadow: none; }
   .sold-link {
     display: inline-block;
     margin-top: 14px;
@@ -206,6 +219,10 @@
     <div>
       <label for="query">Card search</label>
       <input type="text" id="query" name="query" placeholder="e.g. 2025 Topps Chrome Travis Hunter Auto /99" value="{{ query }}" required>
+      <div class="clear-row">
+        <button type="button" class="btn-clear" onclick="clearQuery(false)">Clear all</button>
+        <button type="button" class="btn-clear" onclick="clearQuery(true)">Clear partial</button>
+      </div>
     </div>
     <div class="row">
       <div>
@@ -280,5 +297,17 @@
     so this tool only covers live Buy It Now comps. Pull sold comps manually from Seller Hub → Research and eyeball them alongside this.
   </p>
 </div>
+<script>
+  function clearQuery(keepFirstThreeWords) {
+    var input = document.getElementById('query');
+    if (keepFirstThreeWords) {
+      var words = input.value.trim().split(/\s+/).filter(Boolean);
+      input.value = words.slice(0, 3).join(' ');
+    } else {
+      input.value = '';
+    }
+    input.focus();
+  }
+</script>
 </body>
 </html>

@@ -3,30 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colleqt Pricer</title>
+<title>Colleqt Pricer — The Colleqt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #14120f;
-    --panel: #1c1a16;
-    --border: #2e2a24;
-    --text: #e8e3d8;
-    --muted: #948d7d;
-    --amber: #d4a24c;
-    --amber-dim: #8a6d34;
+    --black: #080808;
+    --charcoal: #111111;
+    --gunmetal: #1a1c1e;
+    --dark-silver: #55585c;
+    --silver: #a8acb1;
+    --soft-silver: #d7d9dc;
+    --warm-white: #f2f1ed;
+    --muted: #96999d;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --metal-grad: linear-gradient(120deg, #777b80 0%, #f0f1f2 22%, #8e9297 45%, #d8dade 70%, #666a6f 100%);
+    --font-display: "Space Grotesk", "Segoe UI", -apple-system, Arial, sans-serif;
+    --font-body: "Inter", "Segoe UI", -apple-system, Arial, sans-serif;
     --danger: #c0664a;
   }
   * { box-sizing: border-box; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--black);
+    color: var(--warm-white);
+    font-family: var(--font-body);
+    line-height: 1.6;
     margin: 0;
-    padding: 32px 16px 80px;
+    padding: 40px 16px 80px;
   }
   .wrap { max-width: 780px; margin: 0 auto; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 28px;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand a { color: var(--silver); text-decoration: none; }
+  .brand a:hover { color: var(--warm-white); }
   h1 {
-    font-size: 1.4rem;
-    letter-spacing: 0.02em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.01em;
     margin: 0 0 4px;
   }
   .subtitle {
@@ -35,77 +60,101 @@
     margin: 0 0 28px;
   }
   form {
-    background: var(--panel);
+    position: relative;
+    background: rgba(17, 17, 17, 0.66);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 16px;
     padding: 20px;
     display: grid;
     gap: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  }
+  form::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--metal-grad);
+    opacity: 0.6;
   }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label {
     display: block;
-    font-size: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
     color: var(--muted);
     margin-bottom: 6px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
   }
   input {
     width: 100%;
-    background: #0f0e0b;
+    background: rgba(8, 8, 8, 0.75);
     border: 1px solid var(--border);
-    color: var(--text);
+    color: var(--warm-white);
     padding: 10px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-family: var(--font-body);
     font-size: 0.95rem;
+    transition: border-color 0.2s ease;
   }
-  input:focus { outline: 1px solid var(--amber); border-color: var(--amber); }
+  input::placeholder { color: var(--dark-silver); }
+  input:focus { outline: none; border-color: rgba(215, 217, 220, 0.5); }
   button {
-    background: var(--amber);
-    color: #14120f;
+    background: var(--warm-white);
+    color: var(--black);
     border: none;
     padding: 12px;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
     cursor: pointer;
+    transition: box-shadow 0.2s ease;
   }
-  button:hover { background: #e0b160; }
+  button:hover { box-shadow: 0 0 24px -4px rgba(242, 241, 237, 0.5); }
   .sold-link {
     display: inline-block;
     margin-top: 14px;
     padding: 10px 14px;
-    border: 1px solid var(--amber-dim);
-    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
     font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--amber);
+    font-weight: 500;
+    color: var(--silver);
     text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .sold-link:hover { background: var(--panel); text-decoration: none; }
+  .sold-link:hover { color: var(--warm-white); border-color: var(--soft-silver); }
   .error {
-    background: #2a1712;
+    background: rgba(192, 102, 74, 0.12);
     border: 1px solid var(--danger);
-    color: #e8a08c;
+    color: #e0a08c;
     padding: 12px 14px;
-    border-radius: 6px;
+    border-radius: 8px;
     margin-top: 20px;
     font-size: 0.9rem;
   }
   .rec {
+    position: relative;
     margin-top: 28px;
-    background: var(--panel);
-    border: 1px solid var(--amber-dim);
-    border-radius: 10px;
+    background: rgba(26, 28, 30, 0.5);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
     padding: 20px;
+    overflow: hidden;
   }
   .rec .price {
+    font-family: var(--font-display);
     font-size: 2.2rem;
-    color: var(--amber);
+    color: var(--warm-white);
     font-weight: 700;
   }
-  .rec .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rec .label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; font-family: var(--font-display); }
   .rec-grid {
     margin-top: 14px;
     display: grid;
@@ -113,15 +162,15 @@
     gap: 12px;
     font-size: 0.85rem;
   }
-  .rec-grid div span { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+  .rec-grid div span { display: block; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-display); }
   .warning {
     margin-top: 14px;
     padding: 10px 12px;
-    background: #2a2312;
-    border: 1px solid var(--amber-dim);
-    border-radius: 6px;
+    background: rgba(85, 88, 92, 0.18);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
     font-size: 0.85rem;
-    color: #e0c98a;
+    color: var(--soft-silver);
   }
   table {
     width: 100%;
@@ -134,13 +183,13 @@
     padding: 9px 8px;
     border-bottom: 1px solid var(--border);
   }
-  th { color: var(--muted); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  th { color: var(--muted); font-weight: 500; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-display); }
   td.num, th.num { text-align: right; }
-  a { color: var(--amber); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: var(--silver); text-decoration: none; }
+  a:hover { color: var(--warm-white); text-decoration: underline; }
   .shipping-flag { color: var(--muted); font-style: italic; }
   .note {
-    color: var(--muted);
+    color: var(--dark-silver);
     font-size: 0.78rem;
     margin-top: 24px;
     line-height: 1.5;
@@ -149,6 +198,7 @@
 </head>
 <body>
 <div class="wrap">
+  <p class="brand"><a href="https://thecolleqt.com">The Colleqt</a><span aria-hidden="true">/</span>Pricer</p>
   <h1>Colleqt Pricer</h1>
   <p class="subtitle">Live Buy It Now comps from eBay, sorted by landed price (item + shipping)</p>
 
@@ -167,7 +217,7 @@
         <input type="text" id="undercut" name="undercut" value="{{ undercut }}">
       </div>
     </div>
-    <button type="submit">Search & Recommend</button>
+    <button type="submit">Search &amp; Recommend</button>
   </form>
 
   {% if sold_search_url %}
